@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
+Sitemap: https://aaruxhhh.github.io/pages.xml
 Sitemap: https://aaruxhhh.github.io/sitemap.xml

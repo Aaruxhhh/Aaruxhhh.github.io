@@ -1,5 +1,7 @@
 # Aarush Rawal
 
+[Visit the live site](https://aaruxhhh.github.io/)
+
 Personal portfolio for Aarush Rawal, built as a responsive static site for GitHub Pages.
 
 ## Preview locally

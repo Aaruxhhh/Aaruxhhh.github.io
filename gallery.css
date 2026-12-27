@@ -1,0 +1,79 @@
+/* Six animated rows occupy the same stage as the original four. */
+#work .s__title,
+#work .s__scene {
+  font-size: min(12.5rem, 16.6667lvh);
+}
+
+#work a-work a {
+  display: grid;
+  cursor: zoom-in;
+  text-decoration: none;
+}
+#work a-work:is(:hover, :focus-within) {
+  z-index: 4;
+}
+#work a-work a > span {
+  --width: 50vw;
+  --height: 45lvh;
+  --shape: var(--ratio);
+  display: block;
+  width: min(var(--width), calc(var(--height) * var(--shape)));
+  aspect-ratio: var(--shape);
+  overflow: hidden;
+}
+#work a-work a > .frame-1 { --shape: 1; }
+#work a-work a > .frame-2 { --shape: 1.6; }
+#work a-work a > .frame-3 { --shape: 1.25; }
+
+#work a-work img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--focus);
+  transform-origin: var(--focus);
+}
+#work a-work.is-inview img {
+  animation: photo-drift 3.5s ease-in-out infinite alternate;
+}
+#work a-work.is-inview .frame-1 img,
+#work a-work.is-inview .frame-3 img { animation-direction: alternate-reverse; }
+#work a-work.is-inview .frame-3 img { animation-name: photo-detail; }
+#work a-work a:is(:focus-visible,:hover) img { animation-play-state: paused; }
+@keyframes photo-drift {
+  from { transform: scale(1); }
+  to { transform: scale(1.11); }
+}
+@keyframes photo-detail {
+  from { transform: scale(1.2); }
+  to { transform: scale(1.42); }
+}
+#work a-work .a__caption {
+  box-sizing: border-box;
+  width: 0;
+  min-width: 100%;
+  gap: .5rem;
+  text-align: left;
+  line-height: 1.2;
+}
+#work a-work .a__caption__key { white-space: nowrap; }
+
+@media (max-width: 767px) and (orientation: landscape), (max-width: 576px) {
+  #work a-work a > span {
+    --width: 80vw;
+    --height: 31lvh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #work a-work.is-inview img { animation: none; }
+}
+#work .photo-letters {
+  position:absolute;
+  width:100%;
+  height:100%;
+  inset:0;
+  pointer-events:none;
+}
+#work a-work:not(.is-inview) {display:none;will-change:auto}
+#work.is-out-of-view .s__outer {visibility:hidden}
+#work .s__canvas {width:calc(100% + 24px)}

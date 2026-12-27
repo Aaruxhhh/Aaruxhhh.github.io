@@ -1,0 +1,14 @@
+@font-face{font-family:Big;src:url(assets/fonts/big.woff2)}
+@font-face{font-family:Editorial;src:url(assets/fonts/ed.woff2)}
+[hidden],#back-top{display:none!important}
+html{scroll-padding-top:90px;overscroll-behavior:none}
+body,body.theme-dark{color-scheme:light;--bg:#fff;--surface:var(--bg);--ink:#160000;--muted:var(--ink);--line:var(--ink);--soft:#f3f2f1;--display:Big,Impact,sans-serif;--serif:Editorial,Georgia,serif}
+body.theme-dark{--bg:#f40c3f;--soft:#e81843}
+main>section:not([hidden]){margin:0 auto!important;padding-top:clamp(20px,4vw,54px)!important;padding-bottom:50px!important;min-height:0!important}
+.nav-links .active{text-decoration:underline}
+.nav,.nav a,.nav button{border-radius:0!important}
+.nav-links a{font:500 13px var(--mono);text-transform:uppercase}
+main h2{font-family:Big,Impact,sans-serif!important;text-transform:uppercase;letter-spacing:0!important}
+#contact .footer a{font-size:0}
+#contact .footer a:after{content:'Close ×';font:14px var(--mono)}
+@media(max-width:650px){.nav-links a{font-size:11px}}

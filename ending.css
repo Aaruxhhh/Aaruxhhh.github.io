@@ -1,0 +1,16 @@
+/* Keep the original split animation in sync across three and five letters. */
+#contact .s__cta__line--top {
+  letter-spacing: .024em;
+}
+#contact .s__cta__line--top .s__cta__char:nth-child(1) { --delay: .1s }
+#contact .s__cta__line--top .s__cta__char:nth-child(2) { --delay: .25s }
+#contact .s__cta__line--top .s__cta__char:nth-child(3) { --delay: .4s }
+#contact .s__cta__line--bottom {
+  font-size: .92em;
+}
+#contact .s__cta__line--bottom .s__cta__char:nth-child(1) { --delay: .1s }
+#contact .s__cta__line--bottom .s__cta__char:nth-child(2) { --delay: .175s }
+#contact .s__cta__line--bottom .s__cta__char:nth-child(3) { --delay: .25s }
+#contact .s__cta__line--bottom .s__cta__char:nth-child(4) { --delay: .325s }
+#contact .s__cta__line--bottom .s__cta__char:nth-child(5) { --delay: .4s }
+#contact .s__cta__link { white-space: nowrap }

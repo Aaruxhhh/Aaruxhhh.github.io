@@ -37,7 +37,14 @@ function showPhoto(index) {
   selected = (index + cards.length) % cards.length;
   const frame = cards[selected];
   const image = viewer.querySelector('img');
-  image.src = frame.querySelector('a').href;
+  const original = frame.querySelector('a').href;
+  const preview = frame.querySelector('img').srcset.split(' ')[0];
+  image.src = preview || original;
+  const full = new Image();
+  full.src = original;
+  full.decode().then(() => {
+    if (cards[selected] === frame && viewer.open) image.src = original;
+  }).catch(() => {}); // Keep the preview if the original is unavailable.
   image.alt = frame.querySelector('img').alt;
   const caption = [...frame.querySelectorAll('figcaption span')].map(span => span.textContent);
   viewer.querySelector('span').textContent = [selected + 1 + ' / ' + cards.length, ...caption].join(' · ');

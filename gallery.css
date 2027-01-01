@@ -77,3 +77,24 @@
 #work a-work:not(.is-inview) {display:none;will-change:auto}
 #work.is-out-of-view .s__outer {visibility:hidden}
 #work .s__canvas {width:calc(100% + 24px)}
+
+#work .s__outer {clip-path:none}
+#work .s__inner {
+  position:sticky;
+  height:100lvh;
+  width:100vw;
+  margin-left:calc((100% - 100vw)/2);
+  overflow:hidden;
+  transform:none;
+  will-change:auto;
+}
+#work .s__mask-outer {position:absolute;inset:0;visibility:hidden}
+#work .s__mask {display:none}
+#work .gallery-aperture {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:5;
+  pointer-events:none;
+}

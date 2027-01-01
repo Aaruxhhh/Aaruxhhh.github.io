@@ -104,6 +104,43 @@ const portfolioMotion = (() => {
 
   // Letter faces are rasterized once per font size and palette. Keep the two
   // depth planes so occasional letters can still pass in front of a photograph.
+  // The transition and photos share a single sticky viewport. Avoid a giant
+  // composited SVG (up to 12x screen size) crossing a fixed element's clip.
+  function drawAperture(g, state) {
+    const {width:w,height:h} = g.bounding;
+    const ctx = g.aperture;
+    const scale = 1 + (g.mask.maxScale - 1) * state;
+    const width = g.rulerWidth * scale;
+    const height = h * .8 * scale;
+    ctx.clearRect(0,0,w,h);
+    if (width >= Math.hypot(w,h) && height >= width) return;
+    const radius = Math.min(width,height) / 2;
+    const path = new Path2D();
+    path.roundRect((w-width)/2,(h-height)/2,width,height,radius);
+    ctx.save();
+    const outside = new Path2D(path);
+    outside.rect(-1,-1,w+2,h+2);
+    ctx.clip(outside,'evenodd');
+    ctx.fillStyle = g.paper;
+    ctx.fillRect(0,0,w,h);
+    ctx.strokeStyle = '#160000';
+    ctx.lineWidth = scale;
+    ctx.beginPath();
+    const columns = w>767 ? 12 : 8;
+    for(let i=1;i<columns;i++){
+      const x=w/2+(i/columns-.5)*w*scale;
+      ctx.moveTo(x,0);ctx.lineTo(x,h);
+    }
+    for(let i=1;i<10;i++){
+      const y=h/2+(i/10-.5)*h*scale;
+      ctx.moveTo(0,y);ctx.lineTo(w,y);
+    }
+    ctx.stroke();
+    ctx.lineWidth=2*scale;
+    ctx.stroke(path);
+    ctx.restore();
+  }
+
   function prepareGallery(g) {
     if (!g.planes) {
       g.planes = [1, 3].map(z => {
@@ -116,6 +153,16 @@ const portfolioMotion = (() => {
       });
     }
     const {width:w, height:h} = g.bounding;
+    if (!g.overlay) {
+      g.overlay = document.createElement('canvas');
+      g.overlay.className = 'gallery-aperture';
+      g.overlay.setAttribute('aria-hidden','true');
+      g.container.append(g.overlay);
+    }
+    g.aperture = sizeCanvas(g.overlay,w,h,Math.min(devicePixelRatio,1.5));
+    g.rulerWidth = g.ruler.getBoundingClientRect().width;
+    g.paper = getComputedStyle(g.el).getPropertyValue('--color-primary').trim();
+    g.lastAperture = null;
     const ratio = Math.min(devicePixelRatio, 2, Math.sqrt(1900000/Math.max(1,w*h)));
     g.ratio = ratio;
     g.layers = g.planes.map(c => sizeCanvas(c,w,h,ratio));
@@ -169,7 +216,7 @@ const portfolioMotion = (() => {
     g.prevFrame = null;
     g.dotPhase = null;
     g.prevScroll = null;
-    g.maskHidden = null;
+
   }
 
   function paintLetters(g, phase, state) {
@@ -233,10 +280,9 @@ const portfolioMotion = (() => {
     g.prevFrame = phase;
     g.prevState = state;
     g.prevDots = dots;
-    const fullyOpen = state >= .99999;
-    if (g.maskHidden !== fullyOpen) {
-      g.mask.el.style.visibility = fullyOpen ? 'hidden' : '';
-      g.maskHidden = fullyOpen;
+    if (state !== g.lastAperture) {
+      drawAperture(g,state);
+      g.lastAperture = state;
     }
     paintLetters(g,phase,state);
     // A full grid is periodic. Shift its cached pixels rather than stroking
@@ -259,3 +305,10 @@ const portfolioMotion = (() => {
   }
   return {intro,prepareWaves,drawWaves,prepareGallery,updateGallery};
 })();
+
+const galleryPreviews = new Map();
+for (const img of document.querySelectorAll('#work a-work img')) {
+  if (galleryPreviews.has(img.src)) continue;
+  galleryPreviews.set(img.src,img);
+  img.decode().catch(() => {});
+}
